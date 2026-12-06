@@ -536,7 +536,7 @@ function answerWhy(saidYes){
 }
 
 function finish(){
-  gc(`level-${level+1}-complete`,`Classification Game · Level ${level+1} completed`);
+  gcEvt(`Living and Non-living - Level ${level+1} - Finished`);
   const n = mistakes<=1?3:mistakes<=3?2:1;
   const st=$("stars");st.innerHTML="";
   for(let i=0;i<3;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 100 100");
@@ -561,8 +561,8 @@ function confetti(){
 
 /* ---------- buttons ---------- */
 function press(el,fn){el.addEventListener("pointerup",e=>{e.preventDefault();fn();});}
-function gc(name,title){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"classification-game/"+name,title:title||name,event:true}); }catch(e){} }
-function startLevel(lv){gc(`level-${lv+1}-start`,`Classification Game · Level ${lv+1} started`);$("why").classList.remove("on");whyItem=null;$("confetti").innerHTML="";unlockAudio();newGame(lv);show("game");const g=gen;
+function gcEvt(n){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:n,title:n,event:true}); }catch(e){} }
+function startLevel(lv){gcEvt(`Living and Non-living - Level ${lv+1} - Start`);$("why").classList.remove("on");whyItem=null;$("confetti").innerHTML="";unlockAudio();newGame(lv);show("game");const g=gen;
   setTip(`Level ${lv+1}! Listen and find the picture.`);
   setTimeout(()=>{ if(g===gen) say([`lv${lv+1}`],()=>{ if(g===gen) nextTarget(); }); },200);}
 press($("playBtn"),()=>startLevel(0));
